@@ -80,7 +80,7 @@ function getYouTubeEmbedUrl(input){if(!input)return null;try{const url=new URL(i
 async function loadAcademyPosts(){
  const status=document.getElementById("academy-status"),list=document.getElementById("academy-list");list.replaceChildren();
  try{
-  const {data,error}=await supabaseClient.from("educational_posts").select("id,title,slug,summary,body,content_type,image_path,video_url,published_at,created_at").eq("is_published",true).eq("category","${category}").order("published_at",{ascending:true}).order("created_at",{ascending:true});
+  const {data,error}=await supabaseClient.from("educational_posts").select("id,title,slug,summary,body,content_type,image_path,video_url,published_at,created_at").eq("is_published",true).eq("category","advanced").order("published_at",{ascending:true}).order("created_at",{ascending:true});
   if(error)throw error;if(!data||!data.length){status.textContent="هنوز مطلبی در آکادمی منتشر نشده است.";return;}status.textContent="مطالب منتشرشده آکادمی";
   data.forEach(post=>{const card=makeElement("article","academy-card");
    if(post.image_path){const {data:imageData}=supabaseClient.storage.from(BUCKET_NAME).getPublicUrl(post.image_path);if(imageData&&imageData.publicUrl){const img=makeElement("img");img.src=imageData.publicUrl;img.alt=post.title||"تصویر آکادمی";img.loading="lazy";card.appendChild(img);}}
